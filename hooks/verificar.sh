@@ -22,7 +22,7 @@ if gitdir=$(git rev-parse --git-dir 2>/dev/null); then
   estado="$gitdir/harness-verificado"
   huella=$( { git diff HEAD -- "${paths[@]}"
              git ls-files -o --exclude-standard -- "${paths[@]}"   # nombres: un fichero vacío también cuenta
-             git ls-files -o --exclude-standard -z -- "${paths[@]}" | xargs -0 -r cat; } 2>/dev/null | sha1sum | cut -d' ' -f1)
+             git ls-files -o --exclude-standard -z -- "${paths[@]}" | xargs -0 -r cat; } 2>/dev/null | git hash-object --stdin)
   [ "$huella" = "$(cat "$estado" 2>/dev/null)" ] && exit 0
 fi
 
