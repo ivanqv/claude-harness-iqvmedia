@@ -8,7 +8,10 @@ proyecto=$(cd "${CLAUDE_PROJECT_DIR:-$PWD}" && pwd)
 cd "$proyecto"
 cfg=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 # Claude Code guarda la memoria en projects/<ruta con todo lo que no es letra o número cambiado por ->.
-mem="$cfg/projects/$(printf '%s' "$proyecto" | sed 's/[^[:alnum:]]/-/g')/memory"
+# La memoria es por repositorio: sale de la raíz del repo principal (igual desde un subdirectorio
+# o un worktree). Sin git, de la carpeta del proyecto.
+gd=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && raiz=${gd%/.git} || raiz=$proyecto
+mem="$cfg/projects/$(printf '%s' "$raiz" | sed 's/[^[:alnum:]]/-/g')/memory"
 
 b() { [ $# -eq 0 ] && echo 0 || cat "$@" 2>/dev/null | wc -c; }
 existen() { for f; do [ -f "$f" ] && echo "$f"; done; }
