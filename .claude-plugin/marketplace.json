@@ -1,7 +1,13 @@
 {
   "name": "iqvmedia",
-  "owner": { "name": "iqvmedia" },
+  "owner": {
+    "name": "iqvmedia"
+  },
+  "description": "Plugins de iqvmedia para Claude Code.",
   "plugins": [
-    { "name": "harness-iqvmedia", "source": "./" }
+    {
+      "name": "harness-iqvmedia",
+      "source": "./"
+    }
   ]
 }
