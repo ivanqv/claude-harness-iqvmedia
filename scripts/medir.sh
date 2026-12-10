@@ -10,12 +10,18 @@ cfg=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
 # Claude Code guarda la memoria en projects/<ruta con todo lo que no es letra o número cambiado por ->.
 mem="$cfg/projects/$(printf '%s' "$proyecto" | sed 's/[^[:alnum:]]/-/g')/memory"
 
-b() { cat "$@" 2>/dev/null | wc -c; }
+b() { [ $# -eq 0 ] && echo 0 || cat "$@" 2>/dev/null | wc -c; }
 existen() { for f; do [ -f "$f" ] && echo "$f"; done; }
 mapfile -t ajustes < <(existen "$cfg/settings.json" .claude/settings.json .claude/settings.local.json)
 
 global=$(b "$cfg/CLAUDE.md")
-local_=$(b CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md)
+mapfile -t claudes < <(existen CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md)
+# Los @fichero que importan también se cargan siempre. ponytail: un nivel, sin imports anidados.
+mapfile -t importados < <(for c in "${claudes[@]}"; do
+  grep -oE '(^|[[:space:]])@[^[:space:]`]+' "$c" | sed -E 's/^[[:space:]]*@//; s#^~#'"$HOME"'#' \
+    | while read -r i; do case $i in /*) r=$i ;; *) r=$(dirname "$c")/$i ;; esac; [ -f "$r" ] && echo "$r"; done
+done | sort -u)
+local_=$(b "${claudes[@]}" "${importados[@]}")
 indice=$(b "$mem/MEMORY.md")
 memorias=$(find "$mem" -maxdepth 1 -name '*.md' ! -name MEMORY.md 2>/dev/null | wc -l)
 plugins=$(jq -s '[.[].enabledPlugins // {} | to_entries[] | select(.value) | .key] | unique | length' "${ajustes[@]}")

@@ -67,5 +67,7 @@ deja Grep pattern process.env
 deja Glob pattern '**/.env*'
 deja Bash command 'pnpm typecheck && pnpm test'
 deja Read file_path src/env.ts
+deja Bash command "python3 -c \"rows.sort(key=lambda r: r.key)\""
+bloquea Read file_path certs/server.key
 
 [ $fallos -eq 0 ] && echo "todo en verde" || { echo "$fallos fallos"; exit 1; }

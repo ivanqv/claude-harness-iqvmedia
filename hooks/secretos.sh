@@ -13,7 +13,6 @@ herramienta=$(printf '%s' "$input" | jq -r '.tool_name // empty')
 
 base='(^|[^[:alnum:]_])\.env(\.[[:alnum:]_-]+)?([^[:alnum:]_.-]|$)|\.(pem|key|p12|pfx)([^[:alnum:]_.-]|$)|(^|[^[:alnum:]_])id_(rsa|dsa|ecdsa|ed25519)([^[:alnum:]_.-]|$)|credentials\.json|(^|[^[:alnum:]_])\.(netrc|npmrc)([^[:alnum:]_.-]|$)'
 extra=$(jq -r '(.secrets // []) | join("|")' "${CLAUDE_PROJECT_DIR:-.}/.claude/harness.json" 2>/dev/null)
-patron="$base${extra:+|$extra}"
 
 if [ "$herramienta" = Bash ]; then
   objetivo=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' | awk '
@@ -23,14 +22,17 @@ if [ "$herramienta" = Bash ]; then
         fin = substr($0, RSTART, RLENGTH); sub(/^<<-?[ \t]*["\047]?/, "", fin) } }')
   lectores='cat|bat|head|tail|less|more|sed|awk|grep|egrep|rg|cut|sort|uniq|strings|xxd|od|hexdump|base64|cp|mv|scp|rsync|tar|zip|source|sqlite3|python|python3|node|deno|bun|ruby|perl|php|vi|vim|nano|xargs|openssl|curl|wget'
   printf '%s' "$objetivo" | grep -qE "(^|[^[:alnum:]_.-])($lectores)([^[:alnum:]_-]|$)|(^|[;&|][[:space:]]*)\.[[:space:]]|<[^<]" || exit 0
+  # En código, «.key» es casi siempre una propiedad (item.key), no un fichero: en Bash no cuenta.
+  base=${base//pem|key|p12|pfx/pem|p12|pfx}
 else
   objetivo=$(printf '%s' "$input" | jq -r '.tool_input | [.file_path?, .notebook_path?, .path?, .glob?] | map(select(. != null)) | join(" ")')
 fi
 
+patron="$base${extra:+|$extra}"
 # Los ejemplos de entorno se pueden leer: se quitan antes de buscar.
 limpio=$(printf '%s' "$objetivo" | sed -E 's/\.env\.(example|sample|template|dist)//g')
 if printf '%s' "$limpio" | grep -qE "$patron"; then
-  echo "Bloqueado por harness-iqvmedia: la acción toca un secreto. Si de verdad hace falta, pídeselo al usuario." >&2
+  echo "Bloqueado por harness-iqvmedia: la acción toca un secreto. No lo intentes por otra vía (otro comando, un heredoc, un script): si hace falta o crees que es un falso positivo, díselo al usuario y espera." >&2
   exit 2
 fi
 exit 0

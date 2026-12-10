@@ -128,5 +128,8 @@ Termina con:
 - La tabla de antes y después (`total_b`, memorias, hooks) y el porcentaje que baja el coste fijo.
 - Qué copias de seguridad has dejado y dónde.
 - Lo global que has visto y no has tocado.
-- Que las tareas de `tareas.md` se lanzan en una sesión nueva, no en esta (esta ya lo sabe todo).
-- Los ficheros cambiados, para que el usuario los revise y haga commit.
+- Que las tareas de `tareas.md` se lanzan en una sesión nueva, no en esta (esta ya lo sabe todo),
+  y tampoco con subagentes: el hook Stop no salta en ellos y el encargo les da pistas sin querer.
+- Los ficheros cambiados, para que el usuario los revise y haga commit. Pasa los creados por
+  `git check-ignore -v`: si `.gitignore` ignora alguno (`docs/` o `.claude/` enteros es habitual),
+  dilo y da el `git add -f` exacto, o `CLAUDE.md` apuntará a ficheros que no existen en otras copias.
