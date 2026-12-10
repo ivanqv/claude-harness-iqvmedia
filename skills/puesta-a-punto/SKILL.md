@@ -40,7 +40,8 @@ Reúne, sin cambiar nada:
    subir», fechas pasadas) o repiten lo que ya dicen el código, git o `CLAUDE.md`.
 3. **Verificación**: qué comando prueba que el proyecto está sano (scripts de `package.json`,
    `Makefile`, `pyproject.toml`, `Cargo.toml`, CI). Ejecútalo una vez: si no sale en verde hoy, no
-   sirve de hook hasta que lo esté. Anota cuánto tarda.
+   sirve de hook hasta que lo esté. Anota cuánto tarda. Mira `git status --short` antes y después:
+   hay linters que se configuran solos al ejecutarse; si ha cambiado algo, deshaz solo eso y dilo.
 4. **Secretos propios**: bases de datos locales, rutas de configuración del servidor, ficheros de
    claves con nombre propio. Los ficheros de entorno y las claves típicas ya los cubre el plugin.
 5. **Hooks y plugins**: los de `.claude/settings.json` del proyecto y, solo para informar, los
@@ -86,7 +87,9 @@ Pregunta qué letras aplica. Espera.
 - **B, D.** Añádelas en `CLAUDE.md`, en la sección de cómo trabajar.
 - **C.** Copia la carpeta de memoria entera a `memory.bak-<fecha>` a su lado. Aplica la lista.
   Después: cada nota tiene una línea en `MEMORY.md` y cada línea apunta a una nota que existe;
-  ningún `[[enlace]]` apunta a una nota borrada (redirígelo a la fusionada o quítalo).
+  ningún `[[enlace]]` apunta a una nota borrada (redirígelo a la fusionada o quítalo). Un
+  `[[enlace]]` apunta al campo `name:` de la nota, no al nombre del fichero: si los `name:` están
+  mezclados, iguala cada uno al nombre de su fichero sin `.md` y reescribe los enlaces a ese valor.
 - **E.** Escribe `.claude/harness.json`. Comprueba que el comando sale en verde con
   `bash -c "<verify>"` antes de dar el bloque por hecho. Si el proyecto ya tenía su propio hook
   Stop de verificación o de secretos, propón quitarlo para no ejecutar dos veces lo mismo.
