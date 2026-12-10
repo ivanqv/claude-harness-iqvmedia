@@ -63,7 +63,8 @@ un sí**, bloque a bloque:
 
 - **A. `CLAUDE.md` corto.** Lo que hace falta en cada sesión se queda; el detalle de cada área
   se mueve entero a `docs/` (mover, no resumir, y lo comprueba con `diff`) con una tabla que
-  dice dónde está cada cosa.
+  dice dónde está cada cosa. Quita lo que ya no ayuda a los modelos actuales (rituales de
+  verificación, MAYÚSCULAS para forzar) y pide el porqué de cada regla que se queda.
 - **B. Qué se guarda dónde.** Una tabla para que cada tipo de dato tenga un solo sitio: reglas
   en la memoria, plan en `tasks/todo.md`, procedimientos en skills, decisiones en `docs/`.
 - **C. Auditoría de memoria.** Con copia previa. Nota a nota: se queda, se fusiona, se reescribe
@@ -85,17 +86,25 @@ Cuando Claude va a cerrar el turno, ejecuta el comando de verificación del proy
 Claude ve el error y sigue trabajando en vez de dar la tarea por hecha. Solo se ejecuta si algo
 ha cambiado desde la última vez que pasó en verde, y no entra en bucle.
 
+**Por qué un hook y no una instrucción.** Los modelos actuales ya comprueban su trabajo sin que
+se lo pidan, y una línea de «revisa siempre lo que haces» en `CLAUDE.md` solo añade coste: en
+la prueba de Anthropic, un 23 % más por tarea sin ninguna mejora
+([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)). Lo que sí
+recomiendan es lo que hace este hook: comprobar el trabajo terminado contra un criterio claro
+(el comando del proyecto), devolverle a Claude el fallo concreto y limitar los reintentos. Por
+eso la skill propone quitar esas instrucciones cuando el hook está puesto.
+
 ### Hook `PreToolUse`: guarda de secretos
 
 Bloquea leer, editar o copiar ficheros de entorno (salvo `.example` y compañía), claves `.pem`,
-`.key`, `id_rsa`…, `credentials.json`, `.netrc` y `.npmrc`, más los que añada cada proyecto. En
+`.key`, `id_rsa`…, `credentials.json`, `client_secret*.json` de Google, `.netrc` y `.npmrc`, más los que añada cada proyecto. En
 la terminal solo bloquea si el comando además lee el fichero: `echo .env >> .gitignore` pasa,
 `cat .env` no.
 
 ### `scripts/medir.sh`
 
 Añade una fila a `.claude/evals/coste-fijo.tsv` con el coste fijo de la sesión: `CLAUDE.md`
-global y del proyecto (con sus `@imports`), índice de memoria, número de notas, plugins y hooks.
+global y del proyecto (con sus `@imports`; `AGENTS.md` si no hay `CLAUDE.md`), índice de memoria, número de notas, plugins y hooks.
 
 ## Configuración por proyecto
 
@@ -140,8 +149,8 @@ bash tests/hooks.sh
 
 ## Mantenimiento
 
-Claude Code cambia cada semana. Este plugin se revisa contra su changelog y su documentación,
-y cada cambio llega con el motivo escrito.
+Claude Code cambia cada semana. Este plugin se revisa contra su changelog, su documentación y
+el blog de Anthropic, y cada cambio llega con el motivo escrito.
 
 ## Quién lo hace
 

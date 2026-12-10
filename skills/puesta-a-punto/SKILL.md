@@ -35,8 +35,14 @@ Reúne, sin cambiar nada:
    Claude Code carga en su lugar): líneas y bytes. Marca cada sección
    como *siempre* (reglas de trabajo, comandos, invariantes que se rompen sin avisar, mapa de docs)
    o *bajo demanda* (detalle de un área, historia, procedimientos largos). Lo segundo se puede mover.
-2. **Memoria del proyecto**: `~/.claude/projects/<ruta del proyecto con todo lo que no es letra o
-   número cambiado por «-»>/memory/` (la misma que mide `medir.sh`). Cuántas notas, cuántas
+   Marca también lo que sobra con los modelos actuales, que comprueban su trabajo sin que se lo
+   pidan: instrucciones de «verifica siempre», «revisa dos veces» o «nada está hecho sin prueba»
+   cuando hay (o habrá, con el bloque E) un hook que verifica, porque se paga dos veces lo mismo;
+   palabras en mayúsculas para forzar (IMPORTANT, MUST, NUNCA), que sobreactúan la regla en vez de
+   explicarla; y pasos fijos donde el orden no importa. Si `/doctor prompt-audit` existe en la
+   versión instalada, sugiere al usuario lanzarlo después como segunda opinión; no lo sustituye.
+2. **Memoria del proyecto**: `~/.claude/projects/<ruta de la raíz del repo con todo lo que no es
+   letra o número cambiado por «-»>/memory/` (la misma que mide `medir.sh`). Cuántas notas, cuántas
    líneas tiene el índice `MEMORY.md`, y qué notas llevan estado que caduca («pendiente», «sin
    subir», fechas pasadas) o repiten lo que ya dicen el código, git o `CLAUDE.md`.
 3. **Verificación**: qué comando prueba que el proyecto está sano (scripts de `package.json`,
@@ -53,7 +59,10 @@ Reúne, sin cambiar nada:
 Un solo mensaje con los bloques que apliquen, cada uno con su letra, qué cambia y cuánto ahorra:
 
 - **A. CLAUDE.md corto.** Qué secciones se quedan, cuáles van a qué fichero de `docs/` y la tabla
-  «Dónde está cada cosa (leer bajo demanda)» que las enlaza.
+  «Dónde está cada cosa (leer bajo demanda)» que las enlaza. Qué instrucciones marcadas en el
+  diagnóstico se quitan (rituales de verificación, mayúsculas) y, de las reglas que se quedan, a
+  cuáles les falta cuándo aplican y por qué: una regla con su motivo se aplica bien en los casos
+  que no prevé; sin él, se sigue al pie de la letra o se ignora.
 - **B. Qué se guarda dónde.** Esta tabla en `CLAUDE.md`, adaptada a lo que el proyecto usa:
 
   | Qué | Dónde |
@@ -67,7 +76,8 @@ Un solo mensaje con los bloques que apliquen, cada uno con su letra, qué cambia
   el estado caducado o se borra (y por qué). Lo que diga «pendiente» se comprueba contra git antes.
 - **D. Subagentes.** Añadir a `CLAUDE.md`: «Subagentes: los de solo lectura (buscar, auditar,
   resumir) van con `model: "sonnet"`, o `"haiku"` si es una búsqueda mecánica. Los que escriben
-  código o deciden arquitectura heredan el modelo de la sesión.»
+  código o deciden arquitectura heredan el modelo de la sesión. Por qué: leer y resumir no
+  necesita el modelo grande, y cada subagente paga su propio contexto.»
 - **E. `.claude/harness.json`.** El comando de verificación, las carpetas que lo disparan y los
   secretos propios:
 
