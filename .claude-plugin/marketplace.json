@@ -1,0 +1,7 @@
+{
+  "name": "iqvmedia",
+  "owner": { "name": "iqvmedia" },
+  "plugins": [
+    { "name": "harness-iqvmedia", "source": "./" }
+  ]
+}

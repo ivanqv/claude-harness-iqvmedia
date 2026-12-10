@@ -1,0 +1,11 @@
+{
+  "name": "harness-iqvmedia",
+  "displayName": "Harness iqvmedia",
+  "version": "0.1.0",
+  "description": "Harness para Claude Code: verificación al cerrar el turno, guarda de secretos, medición del coste fijo y una skill que deja cualquier proyecto a punto.",
+  "author": { "name": "iqvmedia" },
+  "homepage": "https://github.com/ivanqv/claude-harness-iqvmedia",
+  "repository": "https://github.com/ivanqv/claude-harness-iqvmedia",
+  "license": "MIT",
+  "keywords": ["claude-code", "harness", "hooks", "memory", "context", "evals"]
+}

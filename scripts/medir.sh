@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Coste fijo de cada sesión: lo que Claude Code carga siempre, antes de hacer nada.
+# Uso, desde la raíz del proyecto:  medir.sh "nota del cambio"
+# Añade una fila a .claude/evals/coste-fijo.tsv y enseña las últimas.
+# ponytail: mide bytes y recuentos, no tokens; para comparar antes y después basta.
+set -u
+proyecto=$(cd "${CLAUDE_PROJECT_DIR:-$PWD}" && pwd)
+cd "$proyecto"
+cfg=${CLAUDE_CONFIG_DIR:-$HOME/.claude}
+# Claude Code guarda la memoria en projects/<ruta con todo lo que no es letra o número cambiado por ->.
+mem="$cfg/projects/$(printf '%s' "$proyecto" | sed 's/[^[:alnum:]]/-/g')/memory"
+
+b() { cat "$@" 2>/dev/null | wc -c; }
+existen() { for f; do [ -f "$f" ] && echo "$f"; done; }
+mapfile -t ajustes < <(existen "$cfg/settings.json" .claude/settings.json .claude/settings.local.json)
+
+global=$(b "$cfg/CLAUDE.md")
+local_=$(b CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md)
+indice=$(b "$mem/MEMORY.md")
+memorias=$(find "$mem" -maxdepth 1 -name '*.md' ! -name MEMORY.md 2>/dev/null | wc -l)
+plugins=$(jq -s '[.[].enabledPlugins // {} | to_entries[] | select(.value) | .key] | unique | length' "${ajustes[@]}")
+hooks=$(jq -s '[.[].hooks // {} | .[][] | .hooks[]] | length' "${ajustes[@]}")
+
+f=.claude/evals/coste-fijo.tsv
+mkdir -p "$(dirname "$f")"
+[ -f "$f" ] || printf 'fecha\tclaude_global_b\tclaude_proyecto_b\tmemory_index_b\ttotal_b\tmemorias\tplugins\thooks\tnota\n' > "$f"
+printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date +%F)" "$global" "$local_" "$indice" \
+  $((global + local_ + indice)) "$memorias" "$plugins" "$hooks" "${1:-}" >> "$f"
+column -t -s $'\t' "$f" | tail -5
