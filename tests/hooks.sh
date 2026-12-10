@@ -69,5 +69,8 @@ deja Bash command 'pnpm typecheck && pnpm test'
 deja Read file_path src/env.ts
 deja Bash command "python3 -c \"rows.sort(key=lambda r: r.key)\""
 bloquea Read file_path certs/server.key
+bloquea Read file_path data/client_secret_123-abc.apps.googleusercontent.com.json
+bloquea Bash command 'cat data/client_secret_x.json'
+deja Read file_path src/oauth/client_secret.ts
 
 [ $fallos -eq 0 ] && echo "todo en verde" || { echo "$fallos fallos"; exit 1; }

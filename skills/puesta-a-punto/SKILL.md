@@ -31,7 +31,8 @@ Apunta la fila: es la línea base.
 
 Reúne, sin cambiar nada:
 
-1. **`CLAUDE.md`** (y `.claude/CLAUDE.md`, `CLAUDE.local.md`): líneas y bytes. Marca cada sección
+1. **`CLAUDE.md`** (y `.claude/CLAUDE.md`, `CLAUDE.local.md`; si no hay ninguno, `AGENTS.md`, que
+   Claude Code carga en su lugar): líneas y bytes. Marca cada sección
    como *siempre* (reglas de trabajo, comandos, invariantes que se rompen sin avisar, mapa de docs)
    o *bajo demanda* (detalle de un área, historia, procedimientos largos). Lo segundo se puede mover.
 2. **Memoria del proyecto**: `~/.claude/projects/<ruta del proyecto con todo lo que no es letra o
@@ -74,6 +75,11 @@ Un solo mensaje con los bloques que apliquen, cada uno con su letra, qué cambia
   { "verify": "npm run typecheck && npm test", "paths": ["src"], "secrets": ["datos\\.db"] }
   ```
 
+  `verify` corre en cada parada: solo lo que pasa sin servicios levantados (tipos, lint, tests
+  unitarios). Los tests que piden una base de datos o Docker se quedan fuera, o bloquearían cada
+  parada en que no estén arriba. Si hoy no sale en verde, propón E con solo `secrets` y `verify`
+  para cuando lo esté.
+
 - **F. Evals.** `.claude/evals/tareas.md` con cinco tareas de este proyecto cuya respuesta se sabe.
 
 Pregunta qué letras aplica. Espera.
@@ -84,7 +90,8 @@ Pregunta qué letras aplica. Espera.
   a su fichero de `docs/` (crea el fichero si no existe; si existe, añade al final con un título).
   Deja en `CLAUDE.md` la tabla que apunta a cada uno. Comprueba con `diff` que ninguna línea con
   contenido se ha perdido: todo lo que sale de `CLAUDE.md` tiene que estar en algún `docs/`.
-- **B, D.** Añádelas en `CLAUDE.md`, en la sección de cómo trabajar.
+- **B, D.** Añádelas en `CLAUDE.md` (o en `AGENTS.md` si el proyecto no tiene `CLAUDE.md`), en la
+  sección de cómo trabajar.
 - **C.** Copia la carpeta de memoria entera a `memory.bak-<fecha>` a su lado. Aplica la lista.
   Después: cada nota tiene una línea en `MEMORY.md` y cada línea apunta a una nota que existe;
   ningún `[[enlace]]` apunta a una nota borrada (redirígelo a la fusionada o quítalo). Un

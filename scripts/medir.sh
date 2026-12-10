@@ -16,6 +16,9 @@ mapfile -t ajustes < <(existen "$cfg/settings.json" .claude/settings.json .claud
 
 global=$(b "$cfg/CLAUDE.md")
 mapfile -t claudes < <(existen CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md)
+# Sin CLAUDE.md, Claude Code lee AGENTS.md en su lugar (ajuste «Project instructions» por defecto).
+# ponytail: no mira directorios superiores ni el ajuste claude-md-and-agents-md.
+[ ${#claudes[@]} -eq 0 ] && mapfile -t claudes < <(existen AGENTS.md)
 # Los @fichero que importan también se cargan siempre. ponytail: un nivel, sin imports anidados.
 mapfile -t importados < <(for c in "${claudes[@]}"; do
   grep -oE '(^|[[:space:]])@[^[:space:]`]+' "$c" | sed -E 's/^[[:space:]]*@//; s#^~#'"$HOME"'#' \

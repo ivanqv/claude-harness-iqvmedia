@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Hook PreToolUse: no leer ni tocar secretos.
 # Base: ficheros de entorno (salvo .example/.sample/.template/.dist), claves .pem/.key/.p12/.pfx,
-# id_rsa y compañía (no .pub), credentials.json, .netrc y .npmrc. Cada proyecto añade los suyos en
+# id_rsa y compañía (no .pub), credentials.json, client_secret*.json (OAuth de Google), .netrc y .npmrc. Cada proyecto añade los suyos en
 # .claude/harness.json:  { "secrets": ["mi-app\\.db", "/etc/mi-app/"] }  (regex extendidas).
 # En Bash solo bloquea si el comando además lee o copia (cat, grep, cp, sqlite3, python…); el
 # cuerpo de un heredoc de cat/tee es texto que se escribe, así que no se mira.
@@ -11,7 +11,7 @@ set -u
 input=$(cat)
 herramienta=$(printf '%s' "$input" | jq -r '.tool_name // empty')
 
-base='(^|[^[:alnum:]_])\.env(\.[[:alnum:]_-]+)?([^[:alnum:]_.-]|$)|\.(pem|key|p12|pfx)([^[:alnum:]_.-]|$)|(^|[^[:alnum:]_])id_(rsa|dsa|ecdsa|ed25519)([^[:alnum:]_.-]|$)|credentials\.json|(^|[^[:alnum:]_])\.(netrc|npmrc)([^[:alnum:]_.-]|$)'
+base='(^|[^[:alnum:]_])\.env(\.[[:alnum:]_-]+)?([^[:alnum:]_.-]|$)|\.(pem|key|p12|pfx)([^[:alnum:]_.-]|$)|(^|[^[:alnum:]_])id_(rsa|dsa|ecdsa|ed25519)([^[:alnum:]_.-]|$)|credentials\.json|client_secret[^/[:space:]]*\.json|(^|[^[:alnum:]_])\.(netrc|npmrc)([^[:alnum:]_.-]|$)'
 extra=$(jq -r '(.secrets // []) | join("|")' "${CLAUDE_PROJECT_DIR:-.}/.claude/harness.json" 2>/dev/null)
 
 if [ "$herramienta" = Bash ]; then

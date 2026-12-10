@@ -136,7 +136,7 @@ Mejor saberlos antes:
 bash tests/hooks.sh
 ```
 
-38 casos sobre un repo de usar y tirar, sin frameworks.
+41 casos sobre un repo de usar y tirar, sin frameworks.
 
 ## Mantenimiento
 
