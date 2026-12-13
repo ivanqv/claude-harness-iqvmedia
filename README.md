@@ -26,7 +26,7 @@ Medido con `scripts/medir.sh` en cuatro proyectos propios, antes y después de p
 | vecindoc | SaaS para comunidades de vecinos (monorepo con API, app y móvil) | 60,0 KB | 14,3 KB | **−76 %** |
 | ForjaCMS | CMS para webs estáticas (SvelteKit + Astro) | 38,7 KB | 13,3 KB | **−66 %** |
 | seenAI | Visibilidad de marcas en buscadores de IA | 31,3 KB | 14,0 KB | **−55 %** |
-| iqvmedia | La web de la agencia (Astro) | 4,4 KB | 4,2 KB | −5 % |
+| iqvmedia | Mi web (Astro) | 4,4 KB | 4,2 KB | −5 % |
 
 iqvmedia ya estaba sano y la skill lo dijo: desaconsejó tocar su `CLAUDE.md`. No recorta por
 recortar.
