@@ -43,7 +43,7 @@ Reúne, sin cambiar nada:
    versión instalada, sugiere al usuario lanzarlo después como segunda opinión; no lo sustituye.
 2. **Memoria del proyecto**: `~/.claude/projects/<ruta de la raíz del repo con todo lo que no es
    letra o número cambiado por «-»>/memory/` (la misma que mide `medir.sh`). Cuántas notas, cuántas
-   líneas tiene el índice `MEMORY.md`, y qué notas llevan estado que caduca («pendiente», «sin
+   líneas tiene el índice `MEMORY.md` (Claude Code solo carga las primeras 200 líneas o 25 KB), y qué notas llevan estado que caduca («pendiente», «sin
    subir», fechas pasadas) o repiten lo que ya dicen el código, git o `CLAUDE.md`.
 3. **Verificación**: qué comando prueba que el proyecto está sano (scripts de `package.json`,
    `Makefile`, `pyproject.toml`, `Cargo.toml`, CI). Ejecútalo una vez: si no sale en verde hoy, no
@@ -67,7 +67,8 @@ Un solo mensaje con los bloques que apliquen, cada uno con su letra, qué cambia
 
   | Qué | Dónde |
   | --- | --- |
-  | Reglas, correcciones y preferencias del usuario | memoria del proyecto (`MEMORY.md` + un fichero por hecho) |
+  | Reglas que Claude debe cumplir siempre | `CLAUDE.md` (o `.claude/rules/`) |
+  | Correcciones, preferencias y aprendizajes | memoria del proyecto (`MEMORY.md` + un fichero por hecho) |
   | Plan y estado de la tarea en curso | `tasks/todo.md` |
   | Procedimiento repetible (cómo verificar, cómo publicar) | una skill del proyecto |
   | Decisión de arquitectura y su porqué | `docs/decisions.md` |

@@ -66,7 +66,7 @@ un sí**, bloque a bloque:
   dice dónde está cada cosa. Quita lo que ya no ayuda a los modelos actuales (rituales de
   verificación, MAYÚSCULAS para forzar) y pide el porqué de cada regla que se queda.
 - **B. Qué se guarda dónde.** Una tabla para que cada tipo de dato tenga un solo sitio: reglas
-  en la memoria, plan en `tasks/todo.md`, procedimientos en skills, decisiones en `docs/`.
+  fijas en `CLAUDE.md`, correcciones y preferencias en la memoria, plan en `tasks/todo.md`, procedimientos en skills, decisiones en `docs/`.
 - **C. Auditoría de memoria.** Con copia previa. Nota a nota: se queda, se fusiona, se reescribe
   sin el estado caducado o se borra. Lo que sigue abierto pasa a un backlog antes de borrar.
   Arregla índice y `[[enlaces]]`.
